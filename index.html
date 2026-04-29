@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Leaf & Lore | A Haven for Book Lovers</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fef9f0;  /* warm paper background */
+      font-family: 'Inter', sans-serif;
+      color: #2c2418;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* warm accent colors */
+    :root {
+      --warm-accent: #c17b5e;
+      --warm-dark: #a45d3e;
+      --warm-light: #f5e7da;
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.05);
+      --card-border: 1px solid #f0e2d4;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: #ffffffdd;
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #f0e0cf;
+      padding: 1rem 0;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #553b28;
+      letter-spacing: -0.3px;
+    }
+    .logo span {
+      font-size: 1rem;
+      font-weight: 400;
+      font-family: 'Inter', sans-serif;
+      color: #c17b5e;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #3e2d1f;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #c17b5e;
+    }
+
+    /* section styling */
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid #f0e2d4;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: #3b2a1e;
+      border-left: 5px solid #c17b5e;
+      padding-left: 1rem;
+    }
+
+    /* Carousel (rotating recommendations) */
+    .carousel-container {
+      background: #fffaf5;
+      border-radius: 2rem;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: var(--card-border);
+    }
+    .carousel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .carousel-card {
+      background: white;
+      border-radius: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: center;
+      padding: 1.8rem;
+      box-shadow: 0 10px 25px -8px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+    }
+    .book-cover {
+      background: #e9dbcf;
+      width: 140px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-size: 3rem;
+      box-shadow: 0 8px 14px rgba(0,0,0,0.05);
+    }
+    .book-info {
+      flex: 1;
+      min-width: 200px;
+    }
+    .book-info h3 {
+      font-size: 1.8rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: #2c2418;
+    }
+    .book-author {
+      color: #c17b5e;
+      font-weight: 500;
+      margin: 0.5rem 0;
+      letter-spacing: 0.3px;
+    }
+    .book-desc {
+      margin: 1rem 0;
+      color: #4e3e2e;
+    }
+    .rec-tag {
+      background: #f0e2d4;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .carousel-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .carousel-btn {
+      background: #f0e2d4;
+      border: none;
+      font-size: 1.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: bold;
+      color: #553b28;
+    }
+    .carousel-btn:hover {
+      background: #c17b5e;
+      color: white;
+    }
+    .dots {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1rem;
+      justify-content: center;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #d9c6b6;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .dot.active {
+      background: #c17b5e;
+      width: 24px;
+      border-radius: 20px;
+    }
+
+    /* Blog cards */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .blog-card {
+      background: white;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: var(--card-border);
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+    }
+    .blog-img {
+      height: 180px;
+      background: #e5d5c6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .blog-content {
+      padding: 1.5rem;
+    }
+    .blog-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 0.5rem;
+    }
+    .blog-meta {
+      font-size: 0.8rem;
+      color: #b48162;
+      margin-bottom: 0.8rem;
+    }
+    .blog-excerpt {
+      color: #4a3a2a;
+      margin-bottom: 1rem;
+    }
+    .read-more {
+      color: #c17b5e;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    /* Calendar events styling */
+    .calendar-events {
+      background: #fffaf5;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .event-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid #f0e2d4;
+    }
+    .event-item:last-child {
+      border-bottom: none;
+    }
+    .event-date {
+      background: #efe0d2;
+      border-radius: 1rem;
+      padding: 0.6rem 1.2rem;
+      text-align: center;
+      min-width: 90px;
+    }
+    .event-day {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #553b28;
+    }
+    .event-month {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+    }
+    .event-details h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .event-details p {
+      color: #6b543c;
+    }
+    .event-badge {
+      background: #c17b5e20;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* Newsletter signup form */
+    .form-card {
+      background: #ffffffdd;
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid #f0e0cf;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+    input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 60px;
+      border: 1px solid #e2cfbf;
+      font-family: 'Inter', sans-serif;
+      background: #fffcf9;
+      transition: 0.2s;
+    }
+    input:focus {
+      outline: none;
+      border-color: #c17b5e;
+      box-shadow: 0 0 0 3px #c17b5e30;
+    }
+    .btn-subscribe {
+      background: #c17b5e;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+    .btn-subscribe:hover {
+      background: #a45d3e;
+      transform: scale(0.98);
+    }
+    .form-message {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #2c6e2c;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #8b6c51;
+      font-size: 0.85rem;
+      background: #fdf3ea;
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        padding: 0 1.2rem;
+      }
+      .nav-flex {
+        flex-direction: column;
+      }
+      .carousel-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+      .event-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    a, button {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-flex">
+      <div class="logo">
+        <h1>Leaf & Lore <span>✦ book sanctuary</span></h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#calendar">Calendar</a></li>
+        <li><a href="#signup">Newsletter</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Home Section with rotating recommendations -->
+    <section id="home">
+      <div class="container">
+        <h2 class="section-title">📖 rotating picks</h2>
+        <div class="carousel-container">
+          <div class="carousel">
+            <div class="carousel-card" id="carouselCard">
+              <!-- dynamic content by js -->
+            </div>
+            <div class="carousel-buttons">
+              <button class="carousel-btn" id="prevBtn">← Prev</button>
+              <button class="carousel-btn" id="nextBtn">Next →</button>
+            </div>
+            <div class="dots" id="dotsContainer"></div>
+          </div>
+        </div>
+        <p style="text-align: center; margin-top: 1.2rem; font-style: italic;">✨ hand-picked reads, refreshed weekly ✨</p>
+      </div>
+    </section>
+
+    <!-- Blog Section: reviews & discussions -->
+    <section id="blog">
+      <div class="container">
+        <h2 class="section-title">📚 the reading nook (blog)</h2>
+        <div class="blog-grid" id="blogGrid">
+          <!-- js injected blog posts -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendar Events Section -->
+    <section id="calendar">
+      <div class="container">
+        <h2 class="section-title">🗓️ upcoming literary events</h2>
+        <div class="calendar-events" id="eventsList">
+          <!-- dynamic events -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Sign-Up Form -->
+    <section id="signup">
+      <div class="container">
+        <h2 class="section-title">✉️ the bibliophile letter</h2>
+        <div class="form-card">
+          <p style="margin-bottom: 1.5rem;">Join our cozy newsletter — get reading recommendations, event invites, and heartfelt notes.</p>
+          <form id="newsletterForm">
+            <div class="form-group">
+              <input type="text" id="subName" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="subEmail" placeholder="Your email address" required>
+            </div>
+            <button type="submit" class="btn-subscribe">Subscribe →</button>
+            <div id="formFeedback" class="form-message"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Leaf & Lore — for lovers of stories, quiet moments & endless pages. 📖✨</p>
+  </footer>
+
+  <script>
+    // -------------------------------
+    // 1. ROTATING BOOK RECOMMENDATIONS (carousel)
+    // -------------------------------
+    const recommendations = [
+      {
+        title: "The Lost Bookshop",
+        author: "Evie Woods",
+        desc: "A magical tales of hidden stories and unexpected journeys. Perfect for those who believe books hold forgotten worlds.",
+        tag: "✨ magical realism"
+      },
+      {
+        title: "Tomorrow, and Tomorrow, and Tomorrow",
+        author: "Gabrielle Zevin",
+        desc: "A brilliant novel about friendship, creativity, and the games we play. Unforgettable and deeply moving.",
+        tag: "🎮 literary fiction"
+      },
+      {
+        title: "Lessons in Chemistry",
+        author: "Bonnie Garmus",
+        desc: "Witty, inspiring, and utterly original — a story of a female chemist in the 1960s who refuses to be defined by others.",
+        tag: "🧪 historical fiction"
+      },
+      {
+        title: "The House in the Cerulean Sea",
+        author: "T.J. Klune",
+        desc: "A heartwarming, whimsical tale about found family and kindness. Like a warm hug in book form.",
+        tag: "🏠 cozy fantasy"
+      }
+    ];
+
+    let currentIndex = 0;
+    const carouselCard = document.getElementById('carouselCard');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('dotsContainer');
+
+    function renderCarousel(index) {
+      const book = recommendations[index];
+      carouselCard.innerHTML = `
+        <div class="book-cover">📘✨</div>
+        <div class="book-info">
+          <h3>${escapeHtml(book.title)}</h3>
+          <div class="book-author">by ${escapeHtml(book.author)}</div>
+          <div class="book-desc">${escapeHtml(book.desc)}</div>
+          <span class="rec-tag">${escapeHtml(book.tag)}</span>
+        </div>
+      `;
+      updateDots();
+    }
+
+    function updateDots() {
+      let dotsHtml = '';
+      recommendations.forEach((_, idx) => {
+        const activeClass = idx === currentIndex ? 'active' : '';
+        dotsHtml += `<div class="dot ${activeClass}" data-index="${idx}"></div>`;
+      });
+      dotsContainer.innerHTML = dotsHtml;
+      document.querySelectorAll('.dot').forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          const idx = parseInt(e.target.dataset.index);
+          if (!isNaN(idx)) {
+            currentIndex = idx;
+            renderCarousel(currentIndex);
+          }
+        });
+      });
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % recommendations.length;
+      renderCarousel(currentIndex);
+    }
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + recommendations.length) % recommendations.length;
+      renderCarousel(currentIndex);
+    }
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    // auto-rotate every 7 seconds
+    let autoInterval = setInterval(nextSlide, 7000);
+    const carouselContainer = document.querySelector('.carousel-container');
+    carouselContainer.addEventListener('mouseenter', () => clearInterval(autoInterval));
+    carouselContainer.addEventListener('mouseleave', () => {
+      autoInterval = setInterval(nextSlide, 7000);
+    });
+
+    renderCarousel(0);
+
+    // simple escape helper
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+        return c;
+      });
+    }
+
+    // -------------------------------
+    // 2. BLOG SECTION (posts)
+    // -------------------------------
+    const blogPosts = [
+      {
+        title: "On Rereading: The Comfort of Familiar Pages",
+        date: "April 12, 2025",
+        excerpt: "There's something uniquely beautiful about returning to a beloved story. How our favorite books change with us — and stay the same.",
+        icon: "📖🕯️"
+      },
+      {
+        title: "Discussion: Is ‘Dark Academia’ Here to Stay?",
+        date: "April 5, 2025",
+        excerpt: "From 'The Secret History' to modern retellings, let's talk about the aesthetic and depth of dark academia novels.",
+        icon: "🏛️📚"
+      },
+      {
+        title: "5 Underrated Fantasy Debuts You Need to Read",
+        date: "March 28, 2025",
+        excerpt: "Hidden gems from new voices in speculative fiction — fresh magic systems and unforgettable characters.",
+        icon: "🐉🔮"
+      }
+    ];
+
+    const blogGrid = document.getElementById('blogGrid');
+    function renderBlog() {
+      blogGrid.innerHTML = blogPosts.map(post => `
+        <div class="blog-card">
+          <div class="blog-img">${post.icon}</div>
+          <div class="blog-content">
+            <div class="blog-title">${escapeHtml(post.title)}</div>
+            <div class="blog-meta">${escapeHtml(post.date)} • 6 min read</div>
+            <div class="blog-excerpt">${escapeHtml(post.excerpt)}</div>
+            <a href="#" class="read-more" onclick="return false;">continue reading →</a>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderBlog();
+
+    // -------------------------------
+    // 3. CALENDAR EVENTS (upcoming reading events)
+    // -------------------------------
+    const events = [
+      { day: 12, month: "MAY", name: "Silent Reading Club @ Central Library", detail: "Cozy reading hours with tea & community.", type: "in-person" },
+      { day: 18, month: "MAY", name: "Virtual Author Talk: Mystery & Magic", detail: "Q&A with bestselling author L. Harrington.", type: "online" },
+      { day: 25, month: "MAY", name: "Classics Book Circle: 'Jane Eyre'", detail: "Discussion on themes of independence and love.", type: "discussion" },
+      { day: 3, month: "JUN", name: "Poetry & Pastries Morning", detail: "Bring a poem (yours or favorite) to share.", type: "workshop" }
+    ];
+
+    const eventsList = document.getElementById('eventsList');
+    function renderEvents() {
+      eventsList.innerHTML = events.map(ev => `
+        <div class="event-item">
+          <div class="event-date">
+            <div class="event-day">${ev.day}</div>
+            <div class="event-month">${ev.month}</div>
+          </div>
+          <div class="event-details">
+            <h4>${escapeHtml(ev.name)}</h4>
+            <p>${escapeHtml(ev.detail)}</p>
+            <span class="event-badge">${ev.type === 'online' ? '💻 virtual' : (ev.type === 'workshop' ? '✍️ workshop' : '📚 community')}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderEvents();
+
+    // -------------------------------
+    // 4. SIMPLE NEWSLETTER SIGN-UP (client-side demo)
+    // -------------------------------
+    const newsletterForm = document.getElementById('newsletterForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('subName');
+      const emailInput = document.getElementById('subEmail');
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      
+      if (!name || !email) {
+        formFeedback.style.color = '#b1624b';
+        formFeedback.innerText = "Please fill in both name and email ✨";
+        return;
+      }
+      if (!email.includes('@') || !email.includes('.')) {
+        formFeedback.style.color = '#b1624b';
+        formFeedback.innerText = "That doesn't look like an email address...";
+        return;
+      }
+      
+      // success simulation
+      formFeedback.style.color = '#2c6e2c';
+      formFeedback.innerText = `Thank you, ${escapeHtml(name)}! You’ve been added to the Leaf & Lore newsletter. ☕📖`;
+      newsletterForm.reset();
+      setTimeout(() => {
+        formFeedback.innerText = "";
+      }, 5000);
+    });
+
+    // small smooth scroll for navigation links
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
